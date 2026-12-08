@@ -13,3 +13,5 @@ Las fotos son de dominio público o CC0 (ver `creditos.html`).
 - `mariscos-premium/` · Versión premium del restaurante de mariscos, con video de portada y efectos 3D
 
 HTML, CSS y JavaScript puro, sin dependencias. Se publica tal cual en GitHub Pages.
+
+`tecnogruas/`: sitio de demostración para Tecno Grúas y Montajes (empresa real de Mazatlán). Fotos tomadas del sitio de la propia empresa; Lenis (MIT) incluido en `tecnogruas/vendor/`.
