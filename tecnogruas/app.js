@@ -122,9 +122,9 @@
         if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; } if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
         for (var j = i + 1; j < pts.length; j++) {
           var q = pts[j], ex = p.x - q.x, ey = p.y - q.y, e2 = ex * ex + ey * ey;
-          if (e2 < 15000) { ctx.strokeStyle = 'rgba(255,194,14,' + (.18 * (1 - e2 / 15000)) + ')'; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+          if (e2 < 15000) { ctx.strokeStyle = 'rgba(255,60,70,' + (.2 * (1 - e2 / 15000)) + ')'; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
         }
-        ctx.fillStyle = 'rgba(255,214,110,' + p.a + ')'; ctx.shadowColor = '#FFC20E'; ctx.shadowBlur = 8;
+        ctx.fillStyle = 'rgba(255,150,150,' + p.a + ')'; ctx.shadowColor = '#FF2B3A'; ctx.shadowBlur = 8;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
       }
     })();
@@ -166,11 +166,11 @@
   sizeGallery(); addEventListener('resize', sizeGallery); addEventListener('load', sizeGallery);
 
   /* ---------- todo lo que depende del scroll ---------- */
-  var bar = $('.progress'), nav = $('.nav'), fab = $('.fab'), ex = $('.expand'), exs = $('.ex-s');
+  var mbar = $('.mbar'), bar = $('.progress'), nav = $('.nav'), fab = $('.fab'), ex = $('.expand'), exs = $('.ex-s');
   function frame() {
     var y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
     bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
-    nav.classList.toggle('stuck', y > 40); fab.classList.toggle('show', y > vh * .8);
+    nav.classList.toggle('stuck', y > 40); fab.classList.toggle('show', y > vh * .8); if (mbar) mbar.classList.toggle('show', y > vh * .6);
     if (reduce) { scene(1); return; }
     heroEl.style.setProperty('--p', clamp(y / heroEl.offsetHeight, 0, 1).toFixed(3));
     var r = drive.getBoundingClientRect(); scene(clamp(-r.top / (drive.offsetHeight - vh), 0, 1));
@@ -257,6 +257,11 @@
     addEventListener('mousemove', function (e) { cx = e.clientX; cy = e.clientY; cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; });
     (function follow() { rx = lerp(rx, cx, .18); ry = lerp(ry, cy, .18); cur2.style.transform = 'translate(' + rx + 'px,' + ry + 'px)'; requestAnimationFrame(follow); })();
     $$('a,button,.unit').forEach(function (el) { el.addEventListener('mouseenter', function () { cur2.classList.add('big'); }); el.addEventListener('mouseleave', function () { cur2.classList.remove('big'); }); });
+    var stage = $('.stage'), layers = stage ? $$('[data-depth]', stage) : [];
+    if (stage) heroEl.addEventListener('mousemove', function (e) {
+      var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      layers.forEach(function (l) { var d = +l.dataset.depth; l.style.transform = 'translate(' + (-x * d) + 'px,' + (-y * d) + 'px)'; });
+    });
     var peek = $('.peek'), pimg = peek && $('img', peek), px = 0, py = 0, tx2 = 0, ty2 = 0;
     $$('.unit').forEach(function (u) {
       u.addEventListener('mouseenter', function () { if (u.dataset.img) { pimg.src = u.dataset.img; peek.classList.add('on'); } });
