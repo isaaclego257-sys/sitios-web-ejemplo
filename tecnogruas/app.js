@@ -218,6 +218,14 @@
   }, { threshold: .5 });
   $$('[data-type]').forEach(function (q) { q.dataset.full = q.textContent; q.style.minHeight = q.offsetHeight + 'px'; if (!reduce) q.textContent = ''; to2.observe(q); });
 
+  /* ---------- mapa: solo se carga si la persona lo pide (sin cookies antes) ---------- */
+  var mb = $('[data-map]');
+  if (mb) mb.addEventListener('click', function () {
+    var box = mb.closest('.mapbox'), f = document.createElement('iframe');
+    f.title = 'Mapa de Tecno Grúas y Montajes'; f.src = mb.dataset.map; f.referrerPolicy = 'no-referrer-when-downgrade';
+    box.appendChild(f); box.classList.add('loaded');
+  });
+
   /* ---------- preguntas frecuentes ---------- */
   $$('.q button').forEach(function (b) {
     b.addEventListener('click', function () {
